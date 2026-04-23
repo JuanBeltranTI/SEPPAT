@@ -1,0 +1,157 @@
+/* Cards servicios */
+:root{
+  --seppat-azul: #0F3B5F;      /* Consultoría IT */
+  --texto: #111827;
+  --gris:  #475569;
+}
+
+.seppat-servicios{
+  background:#FFFFFF;                 /* fondo blanco */
+  padding: clamp(28px,4vw,56px) 0;
+  font-family:"Helvetica Neue",sans-serif;
+}
+
+.servicios-title{
+  color: var(--seppat-azul);          /* título en azul */
+  text-align:center;
+  font-weight:800;
+  font-size: clamp(22px,3.2vw,32px);
+  margin: 0 0 clamp(28px, 4vw, 44px);
+}
+
+/* GRID BASE: 3 columnas */
+.servicios-grid{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: clamp(14px,2.4vw,24px);
+  max-width:1200px;
+  margin:0 auto;
+  padding: 0 clamp(16px,4vw,24px);
+}
+
+/* SEGUNDA FILA: 2 cards centradas */
+.servicios-grid--dos{
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  max-width: 800px;        /* más angosto para que queden centradas */
+  margin-top: 22px;
+}
+
+/* Card con carácter */
+.servicio-card{
+  background:#fff;
+  border-radius:20px;
+  border:1px solid rgba(15,59,95,.10);
+  box-shadow: 0 8px 24px rgba(15,59,95,.08);
+  overflow:hidden;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.servicio-card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(15,59,95,.14);
+}
+
+/* Banda superior azul */
+.servicio-card::before{
+  content:"";
+  display:block;
+  height:6px;
+  background: var(--seppat-azul);
+}
+
+/* Encabezado (clic en móvil) */
+.servicio-head{
+  width:100%;
+  display:flex; align-items:center; justify-content:space-between;
+  gap:14px;
+  background:#fff;
+  border:none;
+  padding:18px 20px 6px 20px;
+  text-align:left;
+  cursor:pointer;
+}
+.servicio-titulo{
+  color: var(--texto);
+  font-weight:800;
+  font-size: clamp(16px,2.2vw,18px);
+  letter-spacing:.2px;
+  text-align: center;
+  width: 100%;
+  justify-content: center;
+  display: block;
+}
+.servicio-toggle{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:28px; height:28px; border-radius:10px;
+  background: rgba(15,59,95,.10);
+  color: var(--seppat-azul);
+  font-weight:800;
+  transition: transform .2s ease;
+}
+
+.servicio-body{
+  padding: 4px 20px 18px 20px;
+}
+.servicio-desc{
+  color: var(--gris);
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 6px 0 10px;
+}
+.servicio-bullets{ margin: 0 0 14px 18px; color: var(--texto); }
+.servicio-bullets li{ margin: 4px 0; }
+
+.servicio-cta{
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+/* Botón color #7BA7CB con hover invertido */
+.btn-primary{
+  display:inline-block;
+  padding:10px 16px;
+  background: #0F3B5F;
+  color: #FFFFFF !important;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:800;
+  border: 2px solid #0F3B5F;
+  min-width: 148px;
+  text-align: center;
+  transition: all .25s ease;
+}
+.btn-primary:hover,
+.btn-primary:focus{
+  background: #FFFFFF;
+  color: #0F3B5F !important; /* Azul consultoría */
+  border-color: #0F3B5F;
+  box-shadow: 0 10px 22px rgba(15,59,95,.18);
+}
+
+/* --- Responsive / acordeón --- */
+@media (max-width: 900px){
+  .servicios-grid{ 
+    grid-template-columns: 1fr; 
+    max-width: 600px;
+  }
+
+  /* colapsado por defecto en móvil */
+  .servicio-body{ display:none; }
+  .servicio-card.is-open .servicio-body{ display:block; }
+  .servicio-card.is-open .servicio-toggle{ transform: rotate(45deg); } /* + → x */
+  .servicio-head{ cursor:pointer; }
+}
+
+@media (min-width: 901px){
+  /* escritorio: todo visible, sin acordeón */
+  .servicio-toggle{ display:none; }
+  .servicio-body{ display:block; }
+  .servicio-head{ cursor: default; }
+}
+
+/* Accesibilidad */
+.servicio-head:focus-visible{
+  outline: 3px solid rgba(15,59,95,.35);
+  outline-offset: 3px;
+  border-radius:12px;
+}

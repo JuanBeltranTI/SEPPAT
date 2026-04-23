@@ -1,0 +1,2012 @@
+<!-- ===== HEADER SEPPAT ===== -->
+<div id="mainHeader" role="banner"
+     class="navbar navbar-inverse navbar-static-top header-degrade">
+
+  <div class="skip-to-content">
+    <a href="#mainContent">Skip to main content</a>
+  </div>
+
+  <div class="container">
+    <div class="navbar-header">
+      <!-- LOGO -->
+      <a href="index.html" class="navbar-brand logo-container" aria-label="Inicio">
+        <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logotipos%20e%20Isotipos/SEPPAT_NEGATIVO_LETRAS%20SEPARADAS.png"
+             alt="Isotipo" class="isotipo">
+        <!--<img src=""
+             alt="Logotipo" class="logotipo">-->
+      </a>
+
+      <!-- Botón hamburguesa -->
+      <button type="button"
+              class="navbar-toggle collapsed"
+              data-toggle="collapse"
+              data-target="#navbar"
+              aria-expanded="false"
+              onclick="setHeight(); toggleMenu();">
+        <span class="sr-only">Toggle Navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div id="navbar" class="navbar-collapse collapse">
+      <nav aria-label="Main Navigation" class="navbar-right menu-bar">
+        <ul class="nav navbar-nav weblinks">
+          <li><a href="nosotros.html" class="nav-link" data-color="#0F3B5F">Sobre Nosotros</a></li>
+          <li><a href="consultoria.html" class="nav-link" data-color="#0F3B5F">Consultoría</a></li>
+          <li><a href="educacion.html" class="nav-link" data-color="#416F6B">Educación</a></li>
+          <li><a href="arquitectura.html" class="nav-link" data-color="#72A276">Arquitectura</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== Limitar altura del menú colapsado =====
+  function setHeight() {
+    var windowHeight = window.innerHeight - 140;
+    var navbar = document.getElementById("navbar");
+    if (navbar) navbar.style.maxHeight = windowHeight + "px";
+  }
+  window.addEventListener("resize", setHeight);
+
+  // ===== Toggle menú móvil =====
+  function toggleMenu() {
+    var navbar = document.getElementById("navbar");
+    var button = document.querySelector('#mainHeader .navbar-toggle');
+    if (!navbar) return;
+
+    navbar.classList.toggle("open");
+    navbar.classList.toggle("is-open");
+
+    if (button) {
+      var expanded = navbar.classList.contains("open") || navbar.classList.contains("is-open");
+      button.setAttribute("aria-expanded", expanded ? "true" : "false");
+    }
+  }
+
+  // ===== Normalizar path =====
+  function normalizePath(p) {
+    if (!p) return "/";
+    p = p.split("?")[0].split("#")[0];
+    if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
+    return p || "/";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var header = document.getElementById("mainHeader");
+    var path = normalizePath(window.location.pathname.toLowerCase());
+
+    // Compatibilidad cuando estés probando localmente con Live Server
+    // Ej: /pages/nosotros.html  -> /nosotros.html
+    path = path.replace(/^.*\/pages\//, "/");
+
+    // 1) Reset clases
+    header.classList.remove(
+      "header-degrade",
+      "header-consultoria",
+      "header-learning",
+      "header-arquitectura"
+    );
+
+    // 2) Elegir variante según URL
+    if (
+      path === "/" ||
+      path === "" ||
+      path === "/index.html" ||
+      path === "/home" ||
+      path === "/home.aspx" ||
+      path === "/inicio" ||
+      path === "/nosotros.html" ||
+      path === "/sobre-nosotros"
+    ) {
+      header.classList.add("header-degrade");
+    } else if (path.indexOf("/consultoria") === 0 || path === "/consultoria.html") {
+      header.classList.add("header-consultoria");
+    } else if (
+      path.indexOf("/educacion") === 0 ||
+      path === "/educacion.html" ||
+      path.indexOf("/learning") === 0
+    ) {
+      header.classList.add("header-learning");
+    } else if (path.indexOf("/arquitectura") === 0 || path === "/arquitectura.html") {
+      header.classList.add("header-arquitectura");
+    } else {
+      header.classList.add("header-degrade");
+    }
+
+    // ===== Estado activo del menú =====
+    const links = document.querySelectorAll(".nav-link");
+    const baseColor = "#0F3B5F";
+
+    links.forEach(link => {
+      const color = link.getAttribute("data-color") || baseColor;
+      link.style.setProperty("--section-color", color);
+    });
+
+    const currentPath = path;
+    links.forEach(link => {
+      const href = normalizePath(link.getAttribute("href") || "").toLowerCase();
+
+      if (href !== "/" && currentPath.startsWith(href)) {
+        link.classList.add("is-active");
+      }
+
+      if (
+        (currentPath === "/" ||
+         currentPath === "/index.html" ||
+         currentPath === "/home" ||
+         currentPath === "/home.aspx") &&
+        (href === "/" || href === "/index.html")
+      ) {
+        link.classList.add("is-active");
+      }
+    });
+  });
+</script>
+
+<style>
+:root{
+  --hdr-c1: #0F3B5F;
+  --hdr-c2: #416F6B;
+  --hdr-c3: #72A276;
+  --header-font: "Helvetica Neue", sans-serif;
+}
+
+#mainHeader *,
+#mainHeader *::before,
+#mainHeader *::after{
+  box-sizing: border-box;
+}
+
+#mainHeader .container{
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 92px;
+}
+
+#mainHeader .navbar-header{
+  display: flex;
+  align-items: center;
+  margin: 0;
+  min-height: auto;
+}
+
+#mainHeader .navbar-brand{
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 0;
+  margin: 0;
+}
+
+#mainHeader .navbar-collapse{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0;
+}
+
+#mainHeader .navbar-right{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+#mainHeader .menu-bar{
+  display: flex;
+  align-items: center;
+}
+
+#mainHeader .nav{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#mainHeader .navbar-nav{
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+#mainHeader .navbar-nav > li{
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+#mainHeader .collapsed{}
+#mainHeader .collapse{}
+
+#mainHeader.navbar,
+#mainHeader.navbar-inverse,
+#mainHeader.navbar-static-top.navbar-inverse{
+  border: none !important;
+  box-shadow: none !important;
+  font-family: var(--header-font);
+  transition: background 0.4s ease;
+  margin: 0;
+}
+
+#mainHeader.header-degrade{
+  background: linear-gradient(90deg, var(--hdr-c1) 0%, var(--hdr-c2) 50%, var(--hdr-c3) 100%) !important;
+}
+#mainHeader.header-consultoria{
+  background: #0F3B5F !important;
+}
+#mainHeader.header-learning{
+  background: #416F6B !important;
+}
+#mainHeader.header-arquitectura{
+  background: #72A276 !important;
+}
+
+#mainHeader .navbar-nav > li > a{
+  color: #ffffff !important;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  padding: 10px 14px;
+  transition: color .25s ease, transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+  background: transparent !important;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+#mainHeader .nav.navbar-nav.weblinks > li > a.nav-link:hover,
+#mainHeader .nav.navbar-nav.weblinks > li > a.nav-link:focus{
+  background-color: #ffffff !important;
+  color: var(--section-color, #0F3B5F) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+  text-decoration: none;
+}
+
+#mainHeader .navbar-nav > li > a.is-active{
+  background-color: rgba(255,255,255,0.12) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 -2px 0 0 currentColor !important;
+}
+
+.logo-container{
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .3s ease;
+}
+
+.logo-container .isotipo{
+  width: 180px;
+  height: auto;
+  margin: 0;
+  display: block;
+  transition: transform .6s ease;
+}
+
+#mainHeader .navbar-toggle{
+  border: 1px solid rgba(255,255,255,.55) !important;
+  background: transparent;
+  display: none;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#mainHeader .navbar-toggle:hover,
+#mainHeader .navbar-toggle:focus{
+  background-color: rgba(255,255,255,.12) !important;
+  border-color: #fff !important;
+}
+
+#mainHeader .icon-bar{
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  margin: 4px 0;
+  border-radius: 999px;
+}
+
+.skip-to-content a{
+  position:absolute;
+  left:0;
+  top:-43px;
+  z-index:100;
+  padding:10px 20px;
+  border-radius:2px;
+  background:#742774;
+  color:#fff;
+  transition: top .2s ease;
+  text-decoration: none;
+}
+
+.skip-to-content a:focus{
+  top:0;
+}
+
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+@media (min-width: 768px){
+  #mainHeader .navbar-collapse{
+    display: flex !important;
+  }
+}
+
+@media (max-width: 767px){
+  #mainHeader .container{
+    padding: 0 16px;
+    min-height: 78px;
+    display: block;
+  }
+
+  #mainHeader .navbar-header{
+    min-height: 78px;
+    justify-content: space-between;
+  }
+
+  #mainHeader .navbar-toggle{
+    display: inline-block;
+  }
+
+  #mainHeader .navbar-collapse{
+    display: none;
+    width: 100%;
+    padding-bottom: 12px;
+  }
+
+  #mainHeader .navbar-collapse.open,
+  #mainHeader .navbar-collapse.is-open{
+    display: block;
+  }
+
+  #mainHeader .navbar-right{
+    display: block;
+  }
+
+  #mainHeader .navbar-nav{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 8px;
+  }
+
+  #mainHeader .navbar-nav > li > a{
+    margin: 4px 0;
+    border-radius: 4px;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .logo-container .isotipo{
+    width: 150px;
+  }
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- =========================
+  SEPPAT • Hero Principal
+  Video de fondo + card flotante + slider de texto
+========================= -->
+<section id="seppat-hero-main" class="seppat-hero" aria-label="SEPPAT - Hero principal">
+  <!-- Video de fondo -->
+  <div class="seppat-hero-media">
+    <video
+      class="seppat-hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="https://seppatfiles.blob.core.windows.net/imagenes/Imagenes/NosotrosMisionVision.jpg"
+    >
+      <source src="https://seppatfiles.blob.core.windows.net/imagenes/Video%20WEB%20SEPPAT%20(1).mp4" type="video/mp4" />
+      Tu navegador no soporta video HTML5.
+    </video>
+  </div>
+
+  <!-- Overlay -->
+  <div class="seppat-hero-overlay"></div>
+
+  <!-- Contenido principal -->
+  <div class="seppat-hero-inner">
+    <div class="seppat-hero-card" aria-live="polite">
+      <h1 class="seppat-hero-title" data-seppat-hero-title></h1>
+      <p class="seppat-hero-text" data-seppat-hero-text></p>
+    </div>
+  </div>
+
+  <!-- Card fija inferior derecha -->
+  <div class="seppat-hero-static-card" aria-label="Líneas de negocio">
+    CONSULTORÍA <span>|</span> EDUCACIÓN <span>|</span> ARQUITECTURA
+  </div>
+
+  <!-- Controles -->
+  <div class="seppat-hero-controls">
+    <button class="seppat-hero-arrow seppat-hero-arrow-prev" type="button" aria-label="Slide anterior">
+      ‹
+    </button>
+
+    <div class="seppat-hero-dots" role="tablist" aria-label="Selector de diapositivas">
+      <!-- Los puntos se generan por JS -->
+    </div>
+
+    <button class="seppat-hero-arrow seppat-hero-arrow-next" type="button" aria-label="Siguiente slide">
+      ›
+    </button>
+  </div>
+
+  <!-- Línea inferior -->
+  <div class="seppat-hero-gradient-bar"></div>
+</section>
+
+<style>
+  :root {
+    --seppat-color-consultoria: #0F3B5F;
+    --seppat-color-learning: #416F6B;
+    --seppat-color-arquitectura: #72A276;
+    --seppat-gradient-main: linear-gradient(120deg, #0F3B5F, #416F6B, #72A276);
+  }
+
+  .seppat-hero {
+    position: relative;
+    min-height: 80vh;
+    max-height: 100vh;
+    overflow: hidden;
+    color: #ffffff;
+    font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .seppat-hero-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .seppat-hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.02);
+  }
+
+  .seppat-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(
+        135deg,
+        rgba(15, 59, 95, 0.58),
+        rgba(65, 111, 107, 0.52),
+        rgba(114, 162, 118, 0.38)
+      );
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  .seppat-hero-inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1440px;
+    padding: 4rem 2rem 7rem;
+    display: flex;
+    justify-content: flex-start;
+    box-sizing: border-box;
+  }
+
+  .seppat-hero-card {
+    width: 700px;
+    min-height: 180px;
+    padding:1.5rem;
+    border-radius: 22px;
+    background-color: rgba(255, 255, 255, 0.94);
+    color: #0b1520;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+    backdrop-filter: blur(8px);
+    box-sizing: border-box;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    margin-top:5rem;
+  }
+
+  .seppat-hero-card.seppat-hero-card--visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .seppat-hero-title {
+    font-size: 35px;
+    line-height: 1.12;
+    font-weight: 700;
+    margin: 0 0 18px 0;
+    background: var(--seppat-gradient-main);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.02em;
+    max-width: 680px;
+  }
+
+  .seppat-hero-text {
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 400;
+    margin: 0;
+    color: #475569;
+    max-width: 700px;
+  }
+
+  .seppat-hero-static-card {
+    position: absolute;
+    right: 2rem;
+    bottom: 2rem;
+    z-index: 3;
+    min-width: 450px;
+    min-height: 70px;
+    padding: 1.1rem 1.75rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #0F3B5F;
+    font-size: 20px;
+    line-height: 1.2;
+    font-weight: 400;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+    backdrop-filter: blur(8px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+
+  .seppat-hero-static-card span {
+    color: #72A276;
+    font-weight: 700;
+  }
+
+  .seppat-hero-controls {
+    position: absolute;
+    z-index: 3;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background-color: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(10px);
+  }
+
+  .seppat-hero-arrow {
+    border: none;
+    background: transparent;
+    color: #e5e7eb;
+    font-size: 1.25rem;
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .seppat-hero-arrow:hover,
+  .seppat-hero-arrow:focus-visible {
+    background-color: rgba(148, 163, 184, 0.25);
+    outline: none;
+    transform: translateY(-1px);
+  }
+
+  .seppat-hero-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .seppat-hero-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    background-color: rgba(15, 23, 42, 0.3);
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.2s ease, width 0.2s ease;
+  }
+
+  .seppat-hero-dot span {
+    display: none;
+  }
+
+  .seppat-hero-dot.is-active {
+    width: 18px;
+    background-image: var(--seppat-gradient-main);
+    border-color: transparent;
+    transform: translateY(-1px);
+  }
+
+  .seppat-hero-gradient-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background-image: var(--seppat-gradient-main);
+    z-index: 2;
+  }
+
+  @media (max-width: 992px) {
+    .seppat-hero-inner {
+      justify-content: center;
+      padding: 3rem 1.25rem 8.5rem;
+    }
+
+    .seppat-hero-card {
+      width: 100%;
+      max-width: 760px;
+      min-height: 250px;
+      padding: 2.2rem 2rem;
+    }
+
+    .seppat-hero-title {
+      font-size: 34px;
+      max-width: none;
+    }
+
+    .seppat-hero-text {
+      font-size: 19px;
+      max-width: none;
+    }
+
+    .seppat-hero-static-card {
+      right: 50%;
+      transform: translateX(50%);
+      bottom: 5.8rem;
+      min-width: 420px;
+      min-height: 64px;
+      font-size: 20px;
+      padding: 1rem 1.4rem;
+    }
+
+    .seppat-hero-controls {
+      bottom: 1.7rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .seppat-hero {
+      min-height: 78vh;
+    }
+
+    .seppat-hero-inner {
+      padding: 2.2rem 1rem 8.8rem;
+    }
+
+    .seppat-hero-card {
+      width: 100%;
+      min-height: 220px;
+      padding: 1.5rem 1.25rem;
+      border-radius: 18px;
+    }
+
+    .seppat-hero-title {
+      font-size: 28px;
+      line-height: 1.14;
+      margin-bottom: 14px;
+    }
+
+    .seppat-hero-text {
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .seppat-hero-static-card {
+      width: calc(100% - 2rem);
+      min-width: 0;
+      max-width: 460px;
+      min-height: 58px;
+      text-align: center;
+      justify-content: center;
+      white-space: normal;
+      line-height: 1.4;
+      bottom: 5.4rem;
+      padding: 0.95rem 1rem;
+      font-size: 18px;
+    }
+
+    .seppat-hero-controls {
+      bottom: 1.4rem;
+      transform: translateX(-50%) scale(0.95);
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var hero = document.getElementById("seppat-hero-main");
+    if (!hero) return;
+
+    var cardEl = hero.querySelector(".seppat-hero-card");
+    var titleEl = hero.querySelector("[data-seppat-hero-title]");
+    var textEl = hero.querySelector("[data-seppat-hero-text]");
+    var dotsContainer = hero.querySelector(".seppat-hero-dots");
+    var prevBtn = hero.querySelector(".seppat-hero-arrow-prev");
+    var nextBtn = hero.querySelector(".seppat-hero-arrow-next");
+
+    var slides = [
+      {
+        title: "EXPERTICIA MULTIDISCIPLINARIA",
+        text: "Contamos con un equipo senior de consultores, expertos en IT y arquitectos que fusionan conocimiento técnico con una visión humana y comprometida."
+      },
+      {
+        title: "EFICIENCIA METODOLÓGICA",
+        text: "Implementamos procesos estandarizados que garantizan victorias tempranas, asegurando que cada proyecto sea medible, escalable y orientado a resultados tangibles."
+      },
+      {
+        title: "TECNOLOGÍA DE VANGUARDIA",
+        text: "Utilizamos herramientas de última generación para soportar nuestras operaciones, asegurando la calidad de nuestros servicios."
+      },
+      {
+        title: "INNOVACIÓN APLICADA",
+        text: "Desarrollamos productos y soluciones propias que anticipan las necesidades del mercado, transformando la investigación en soluciones prácticas para nuestros clientes."
+      },
+      {
+        title: "CREATIVIDAD",
+        text: "Desafiamos los paradigmas convencionales. Nuestra esencia es la búsqueda constante de alternativas creativas que impacten positivamente el corto y largo plazo."
+      },
+      {
+        title: "ECOSISTEMA DE SOLUCIONES",
+        text: "Diseñamos servicios transversales que acompañan el ciclo de vida organizacional, desde la infraestructura física hasta el fortalecimiento organizacional, digital y humano."
+      }
+    ];
+
+    var currentIndex = 0;
+    var autoPlayInterval = null;
+    var AUTO_PLAY_MS = 15000;
+
+    function createDots() {
+      if (!dotsContainer) return;
+      dotsContainer.innerHTML = "";
+
+      slides.forEach(function (_, index) {
+        var dotBtn = document.createElement("button");
+        dotBtn.type = "button";
+        dotBtn.className = "seppat-hero-dot";
+        dotBtn.setAttribute("role", "tab");
+        dotBtn.setAttribute("aria-label", "Ir al slide " + (index + 1));
+
+        dotBtn.addEventListener("click", function () {
+          goToSlide(index);
+          restartAutoPlay();
+        });
+
+        var hiddenSpan = document.createElement("span");
+        hiddenSpan.textContent = index + 1;
+        dotBtn.appendChild(hiddenSpan);
+
+        dotsContainer.appendChild(dotBtn);
+      });
+    }
+
+    function goToSlide(index) {
+      if (!slides[index]) return;
+
+      currentIndex = index;
+      var slide = slides[index];
+
+      if (dotsContainer) {
+        var allDots = dotsContainer.querySelectorAll(".seppat-hero-dot");
+        allDots.forEach(function (dot, i) {
+          dot.classList.toggle("is-active", i === index);
+        });
+      }
+
+      if (cardEl) {
+        cardEl.classList.remove("seppat-hero-card--visible");
+
+        setTimeout(function () {
+          if (titleEl) titleEl.textContent = slide.title || "";
+          if (textEl) textEl.textContent = slide.text || "";
+
+          cardEl.classList.add("seppat-hero-card--visible");
+        }, 100);
+      }
+    }
+
+    function goToNext() {
+      var nextIndex = currentIndex + 1;
+      if (nextIndex >= slides.length) nextIndex = 0;
+      goToSlide(nextIndex);
+    }
+
+    function goToPrev() {
+      var prevIndex = currentIndex - 1;
+      if (prevIndex < 0) prevIndex = slides.length - 1;
+      goToSlide(prevIndex);
+    }
+
+    function startAutoPlay() {
+      if (autoPlayInterval) return;
+      autoPlayInterval = setInterval(goToNext, AUTO_PLAY_MS);
+    }
+
+    function stopAutoPlay() {
+      if (!autoPlayInterval) return;
+      clearInterval(autoPlayInterval);
+      autoPlayInterval = null;
+    }
+
+    function restartAutoPlay() {
+      stopAutoPlay();
+      startAutoPlay();
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        goToPrev();
+        restartAutoPlay();
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        goToNext();
+        restartAutoPlay();
+      });
+    }
+
+    createDots();
+    goToSlide(0);
+    startAutoPlay();
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SECCIÓN ESTADÍSTICAS -->
+<section id="seppat-stats" aria-labelledby="stats-title" class="seppat-stats">
+  <h2 id="stats-title" class="sr-only">Nuestras métricas clave</h2>
+
+  <div class="stats-grid" role="list">
+
+    <!-- Card 1 -->
+    <article class="stat-card" role="listitem">
+      <div class="stat-number" data-target="11" data-suffix="+">0</div>
+      <div class="stat-label">Años de experiencia</div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="stat-card" role="listitem">
+      <div class="stat-number" data-target="10">0</div>
+      <div class="stat-label">Países</div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="stat-card" role="listitem">
+      <div class="stat-number" data-target="77" data-suffix="+">0</div>
+      <div class="stat-label">Clientes</div>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="stat-card" role="listitem">
+      <div class="stat-number" data-target="13">0</div>
+      <div class="stat-label">Industrias</div>
+    </article>
+
+    <!-- Card 5 -->
+    <article class="stat-card" role="listitem">
+      <div class="stat-number" data-target="105" data-suffix="+">0</div>
+      <div class="stat-label">Proyectos</div>
+    </article>
+
+    <!-- Card 6 -->
+    <article class="stat-card" role="listitem">
+      <div class="stat-number" data-target="1460" data-suffix="+">0</div>
+      <div class="stat-label">Personas formadas</div>
+    </article>
+
+  </div>
+</section>
+
+<style>
+  :root {
+    --seppat-gradient: linear-gradient(90deg, #0F3B5F, #416F6B, #72A276);
+    --seppat-text: #111827;
+    --card-radius: 18px;
+    --card-shadow: 0 6px 20px rgba(0,0,0,0.10);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+  }
+
+  /* 🎨 FONDO EN GRADIENTE */
+  .seppat-stats {
+    font-family: "Helvetica Neue", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    background: var(--seppat-gradient);
+    color: var(--seppat-text);
+    padding: clamp(24px, 4vw, 56px) 0;
+  }
+
+  /* GRID 6 COLUMNAS */
+  .seppat-stats .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: clamp(12px, 2.4vw, 20px);
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 24px);
+  }
+
+  @media (max-width: 1100px) {
+    .seppat-stats .stats-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (max-width: 720px) {
+    .seppat-stats .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 420px) {
+    .seppat-stats .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat-card {
+    background: #ffffff;
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: clamp(20px, 3vw, 26px);
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: fadeInUp .6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Stagger */
+  .stat-card:nth-child(1){ animation-delay: .00s; }
+  .stat-card:nth-child(2){ animation-delay: .08s; }
+  .stat-card:nth-child(3){ animation-delay: .16s; }
+  .stat-card:nth-child(4){ animation-delay: .24s; }
+  .stat-card:nth-child(5){ animation-delay: .32s; }
+  .stat-card:nth-child(6){ animation-delay: .40s; }
+
+  .stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0,0,0,.22);
+  }
+
+  /* 🎨 NÚMEROS EN GRADIENTE */
+  .stat-number {
+    font-weight: 800;
+    font-size: clamp(32px, 6vw, 50px);
+    background: var(--seppat-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .stat-label {
+    margin-top: 8px;
+    font-size: clamp(14px, 2.2vw, 16px);
+    color: #333;
+  }
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const nums = document.querySelectorAll(".stat-number");
+
+  nums.forEach(num => {
+    const target = parseInt(num.dataset.target);
+    const suffix = num.dataset.suffix || "";
+    const duration = 1500;
+    const start = performance.now();
+
+    function animate(now){
+      const progress = Math.min((now - start) / duration, 1);
+      const value = Math.floor(progress * target);
+      num.textContent = value + suffix;
+      if(progress < 1) requestAnimationFrame(animate);
+    }
+
+    requestAnimationFrame(animate);
+  });
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== Separador visual entre secciones ===== -->
+<div aria-hidden="true" class="section-separator" style="position: relative; height: 140px; overflow-x: hidden; overflow-y: hidden; background-image: linear-gradient(rgb(255, 255, 255) 0%, rgb(255, 255, 255) 50%, rgb(255, 255, 255) 100%); background-position-x: initial; background-position-y: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; background-color: initial;">
+  <svg viewBox="0 0 1440 180" preserveAspectRatio="none" class="sep-svg" style="position: absolute; left: 0px; right: 0px; bottom: -1px; width: 100%; height: 180px; transform: translateZ(0px); will-change: transform;">
+    <defs>
+      <linearGradient id="sepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#0F3B5F"></stop>
+        <stop offset="50%" stop-color="#416F6B"></stop>
+        <stop offset="100%" stop-color="#72A276"></stop>
+      </linearGradient>
+    </defs>
+    <path d="M0,120 C240,180 480,60 720,120 C960,180 1200,60 1440,120 L1440,0 L0,0 Z" fill="url(#sepGrad)"></path>
+  </svg>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<!-- =====================================================
+     SEPPAT • Sección Líneas de Negocio (ajustada)
+===================================================== -->
+<section id="seppat-lineas" class="seppat-lineas">
+  <div class="seppat-lineas-container">
+
+    <!-- =======================
+         CARD 1 – CONSULTORÍA
+    ======================== -->
+    <article class="seppat-linea-card seppat-consultoria">
+      <div class="seppat-linea-img">
+        <img src="https://seppatfiles.blob.core.windows.net/imagenes/Imagenes/Consultor%C3%ADa.png" alt="Consultoría IT">
+      </div>
+
+      <div class="seppat-linea-body">
+        <!-- (Icono eliminado) -->
+
+        <h3 class="seppat-linea-title">Consultoría</h3>
+        <p class="seppat-linea-desc">
+          Transformamos la gestión de los activos de tu organización mediante la optimización de operaciones y sistemas EAM. Impulsamos la eficiencia, reducimos costos y aseguramos el cumplimiento de estándares como ISO 55001, ISO 14224 y EN 16646. A través de análisis experto, diseño estratégico e implementación de soluciones innovadoras, generamos valor sostenible y fortalecemos tu ventaja competitiva en entornos exigentes.
+        </p>
+
+        
+        <a class="seppat-linea-btn" href="/Consultoria">Conoce nuestros servicios</a>
+      </div>
+    </article>
+
+    <!-- =======================
+         CARD 2 – LEARNING
+    ======================== -->
+    <article class="seppat-linea-card seppat-learning">
+      <div class="seppat-linea-img">
+        <img src="https://seppatfiles.blob.core.windows.net/imagenes/Imagenes/Educaci%C3%B3n.png" alt="Learning">
+      </div>
+
+      <div class="seppat-linea-body">
+        <!-- (Icono eliminado) -->
+
+        <h3 class="seppat-linea-title">Educación</h3>
+        <p class="seppat-linea-desc">
+          Creemos que el conocimiento es la base de la transformación empresarial. Diseñamos programas de formación que fortalecen competencias técnicas y estratégicas, integrando el dominio normativo con una visión tecnológica e innovadora. Promovemos la sostenibilidad, el desempeño y la mejora continua, asegurando que cada aprendizaje se traduzca en valor práctico y en mayor competitividad para la organización.ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ
+        </p>
+        <a class="seppat-linea-btn" href="/Educacion">Conoce nuestros servicios</a>
+      </div>
+    </article>
+
+    <!-- =======================
+         CARD 3 – ARQUITECTURA
+    ======================== -->
+    <article class="seppat-linea-card seppat-arquitectura">
+      <div class="seppat-linea-img">
+        <img src="https://seppatfiles.blob.core.windows.net/imagenes/Imagenes/Arquitectura.png" alt="Arquitectura">
+      </div>
+
+      <div class="seppat-linea-body">
+        <!-- (Icono eliminado) -->
+
+        <h3 class="seppat-linea-title">Arquitectura</h3>
+        <p class="seppat-linea-desc">
+          Entendemos la arquitectura y el urbanismo como motores de transformación en entornos dinámicos. Colaboramos con la academia, el sector y diferentes actores para desarrollar soluciones a múltiples escalas, desde el diseño urbano hasta espacios personalizados. Mediante la metodología BIM, integramos lo físico y lo digital para planificar, ejecutar y gestionar proyectos con calidad, optimizando su sostenibilidad bajo estándares avanzados.
+        </p>
+
+        <a class="seppat-linea-btn" href="/Arquitectura">Conoce nuestros servicios</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<style>
+/* =====================================================
+   SEPPAT • Estilos Sección Líneas de Negocio
+   (todo prefijado con seppat-)
+===================================================== */
+:root {
+  --seppat-consultoria: #0F3B5F;
+  --seppat-learning: #416F6B;
+  --seppat-arquitectura: #72A276;
+
+  --seppat-gradient-main: linear-gradient(120deg, #0F3B5F, #416F6B, #72A276);
+  --seppat-radius: 18px;
+}
+
+.seppat-lineas {
+  padding: 5rem 1.5rem;
+  background: #ffffff;
+  font-family: "Helvetica Neue", -apple-system, system-ui, sans-serif;
+}
+
+.seppat-lineas-container {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  gap: 2.2rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* =======================
+   CARD BASE
+======================= */
+.seppat-linea-card {
+  background: #ffffff;
+  border-radius: var(--seppat-radius);
+  overflow: hidden;
+  border: 2px solid transparent;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+  transition: all 0.25s ease;
+}
+
+.seppat-linea-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(0,0,0,0.14);
+}
+
+/* Imagen */
+.seppat-linea-img img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.seppat-linea-card:hover .seppat-linea-img img {
+  transform: scale(1.05);
+}
+
+/* Body */
+.seppat-linea-body {
+  padding: 1.9rem 1.7rem 2.4rem;
+  font-size: 39px;
+  color: #0000;
+}
+
+/* Títulos */
+.seppat-linea-title {
+  font-size: 25px;       /* más grande */
+  font-weight: 800;
+  margin-bottom: 25px;
+  text-align: center;      /* centrado */
+}
+
+/* Color de título por línea */
+.seppat-consultoria .seppat-linea-title {
+  color: var(--seppat-consultoria);
+}
+.seppat-learning .seppat-linea-title {
+  color: var(--seppat-learning);
+}
+.seppat-arquitectura .seppat-linea-title {
+  color: var(--seppat-arquitectura);
+}
+
+.seppat-linea-desc {
+  color: #000;
+  margin-bottom: 1.1rem;
+  line-height: 1.55;
+  font-size: 13px;
+  text-align: justify;
+}
+
+.seppat-linea-list {
+  margin: 0 0 1.8rem;
+  padding-left: 1.1rem;
+  color: #334155;
+}
+
+.seppat-linea-list li {
+  margin-bottom: 0.3rem;
+  font-size: 20px;
+}
+
+/* Botón */
+.seppat-linea-btn {
+  display: block;              /* para poder centrar */
+  text-align: center;
+  color: #ffffff;
+  padding: 0.9rem 1.8rem;      /* un poco más grande */
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.25s;
+  margin: 0 auto;
+  margin-top: 20px;              /* centrado en la card */
+}
+
+/* =======================
+   COLORES POR LÍNEA
+======================= */
+
+/* Consultoría */
+.seppat-consultoria {
+  border-color: rgba(15,59,95,0.12);
+}
+.seppat-consultoria:hover {
+  border-color: var(--seppat-consultoria);
+}
+.seppat-consultoria .seppat-linea-btn {
+  background: var(--seppat-consultoria);
+}
+.seppat-consultoria .seppat-linea-btn:hover {
+  background: #0F3B5F;
+}
+
+/* Learning */
+.seppat-learning {
+  border-color: rgba(65,111,107,0.12);
+}
+.seppat-learning:hover {
+  border-color: var(--seppat-learning);
+}
+.seppat-learning .seppat-linea-btn {
+  background: var(--seppat-learning);
+}
+.seppat-learning .seppat-linea-btn:hover {
+  background: #416F6B;
+}
+
+/* Arquitectura */
+.seppat-arquitectura {
+  border-color: rgba(114,162,118,0.12);
+}
+.seppat-arquitectura:hover {
+  border-color: var(--seppat-arquitectura);
+}
+.seppat-arquitectura .seppat-linea-btn {
+  background: var(--seppat-arquitectura);
+}
+.seppat-arquitectura .seppat-linea-btn:hover {
+  background: #72A276;
+}
+
+
+/* =======================
+   BORDE POR LÍNEA
+======================= */
+
+/* Consultoría */
+.seppat-consultoria {
+  border: 2px solid var(--seppat-consultoria);
+}
+
+.seppat-consultoria .seppat-linea-btn {
+  background: var(--seppat-consultoria);
+  border: 2px solid var(--seppat-consultoria);
+  text-decoration: none !important;
+}
+
+.seppat-consultoria .seppat-linea-btn:hover {
+  background: #ffffff;
+  color: var(--seppat-consultoria);
+  border: 2px solid var(--seppat-consultoria);
+  text-decoration: none !important;
+}
+
+
+/* Learning */
+.seppat-learning {
+  border: 2px solid var(--seppat-learning);
+}
+
+.seppat-learning .seppat-linea-btn {
+  background: var(--seppat-learning);
+  border: 2px solid var(--seppat-learning);
+  text-decoration: none !important;
+}
+
+.seppat-learning .seppat-linea-btn:hover {
+  background: #ffffff;
+  color: var(--seppat-learning);
+  border: 2px solid var(--seppat-learning);
+  text-decoration: none !important;
+}
+
+
+/* Arquitectura */
+.seppat-arquitectura {
+  border: 2px solid var(--seppat-arquitectura);
+}
+
+.seppat-arquitectura .seppat-linea-btn {
+  background: var(--seppat-arquitectura);
+  border: 2px solid var(--seppat-arquitectura);
+  text-decoration: none !important;
+}
+
+.seppat-arquitectura .seppat-linea-btn:hover {
+  background: #ffffff;
+  color: var(--seppat-arquitectura);
+  border: 2px solid var(--seppat-arquitectura);
+  text-decoration: none !important;
+}
+
+
+/* Quitar subrayado general */
+.seppat-linea-btn,
+.seppat-linea-btn:hover,
+.seppat-linea-btn:focus {
+  text-decoration: none !important;
+}
+
+
+</style>
+
+<script>
+// JS ligero por si luego quieres añadir animaciones on-scroll, etc.
+document.addEventListener("DOMContentLoaded", () => {
+  console.log("SEPPAT - Sección líneas de negocio ajustada.");
+});
+</script>
+
+
+
+
+
+
+
+
+<!-- ================= CLIENTES / LOGOS PROFESIONAL ================= -->
+<section id="seppat-clientes" class="seppat-clientes">
+  <h2 class="seppat-clientes-title">Nuestros Clientes</h2>
+
+  <div class="seppat-clientes-slider">
+    <div class="seppat-clientes-track">
+      <!-- 10 LOGOS -->
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/ECOPETROL3.png" alt="Ecopetrol" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/haceb.png" alt="Celepsa" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/SANTOTO4.png" alt="TAP" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/TAP4.png" alt="SCA" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/GRANTIERRA3.png" alt="MQA" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/mazda.png" alt="IDOM" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas/EXTERNADO.png" alt="Universidad Externado" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/SCA3.png" alt="SKF" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/CELEPSA4.png" alt="Gran Tierra" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/somos.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/SKF3.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/DDE3.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/emsa.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/chocolates.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/PREDICTIVA213.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/IV33.png" alt="Capgemini" class="seppat-logo">
+
+      <!-- DUPLICADOS PARA LOOP INFINITO -->
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/ECOPETROL3.png" alt="Ecopetrol" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/haceb.png" alt="Celepsa" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/SANTOTO4.png" alt="TAP" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/TAP4.png" alt="SCA" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/GRANTIERRA3.png" alt="MQA" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/mazda.png" alt="IDOM" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas/EXTERNADO.png" alt="Universidad Externado" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/SCA3.png" alt="SKF" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/CELEPSA4.png" alt="Gran Tierra" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/somos.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/SKF3.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/DDE3.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/emsa.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/chocolates.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/PREDICTIVA213.png" alt="Capgemini" class="seppat-logo">
+      <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logos%20empresas%202/IV33.png" alt="Capgemini" class="seppat-logo">
+    </div>
+  </div>
+
+  <a href="https://wa.link/c1lcz9" class="seppat-clientes-btn">Contáctanos</a>
+</section>
+
+<style>
+:root{
+    --seppat-azul:#0F3B5F; --seppat-verde-osc:#416F6B; --seppat-verde-cl:#72A276;
+  }
+
+
+/* Contenedor general */
+.seppat-clientes {
+  padding: 5rem 1.5rem 4rem;
+  background-color: #ffffff;
+  text-align: center;
+  font-family: "Helvetica Neue", -apple-system, system-ui, sans-serif;
+}
+
+/* Título con gradiente y margen inferior */
+.seppat-clientes-title {
+  font-size: 25px;
+  font-weight: 800;
+  margin-bottom: 40px;
+  margin: 0 0 2.4rem;
+  background: linear-gradient(90deg, #0F3B5F, #416F6B, #72A276);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Slider */
+.seppat-clientes-slider {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 2.6rem;
+  margin-top: 2.6rem;
+}
+
+.seppat-clientes-track {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  will-change: transform;
+}
+
+.seppat-logo {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.seppat-logo:hover {
+  opacity: 1;
+}
+
+/* Botón con gradiente */
+.seppat-clientes-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 0.9rem 2.5rem;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  background-image: linear-gradient(90deg,var(--seppat-azul),var(--seppat-verde-osc),var(--seppat-verde-cl));
+  border: none;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  
+}
+
+.seppat-clientes-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .seppat-clientes-title {
+    font-size: 1.7rem;
+    margin-bottom: 2rem;
+  }
+
+  .seppat-clientes-track {
+    gap: 2.5rem;
+  }
+
+  .seppat-logo {
+    height: 48px;
+  }
+}
+</style>
+
+<script>
+// =====================================================
+// SEPPAT • Carrusel infinito de logos (JS)
+// =====================================================
+document.addEventListener("DOMContentLoaded", function () {
+  var section = document.getElementById("seppat-clientes");
+  if (!section) return;
+
+  var slider = section.querySelector(".seppat-clientes-slider");
+  var track  = section.querySelector(".seppat-clientes-track");
+  if (!slider || !track) return;
+
+  var speed = 0.7; // píxeles por frame (ajusta para más rápido/lento)
+  var position = 0;
+  var trackWidth = 0;
+
+  function calcularAncho() {
+    // Como duplicamos los logos, la mitad del ancho es un ciclo completo
+    trackWidth = track.scrollWidth / 2;
+  }
+
+  function animar() {
+    position -= speed;
+    if (Math.abs(position) >= trackWidth) {
+      position = 0;
+    }
+    track.style.transform = "translateX(" + position + "px)";
+    window.requestAnimationFrame(animar);
+  }
+
+  window.addEventListener("resize", calcularAncho);
+
+  calcularAncho();
+  window.requestAnimationFrame(animar);
+});
+</script>
+
+
+
+
+<!-- ================= CSS ================= -->
+<script src="/_webfiles/carousel.js"></script>
+
+
+<div class="row sectionBlockLayout text-left" style="display: flex; flex-wrap: wrap; margin: 0px; min-height: auto; padding: 8px;">
+  <div class="container" style="padding: 0px; display: flex; flex-wrap: wrap;"><div class="col-md-12 columnBlockLayout" style="flex-grow: 1; display: flex; flex-direction: column; min-width: 250px;"></div></div>
+</div>
+<style>
+.row.sectionBlockLayout {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ===== Footer begin ===== -->
+<footer class="site-footer" role="contentinfo" id="footer">
+  <div class="footer-inner">
+    <!-- Izquierda: Logo + Aviso legal -->
+    <div class="footer-brandnav">
+      <a href="index.html" class="brand" aria-label="Inicio">
+        <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logotipos%20e%20Isotipos/SEPPAT_NEGATIVO_LETRAS%20SEPARADAS.png" alt="Consultoria IT" class="brand-logo" />
+      </a>
+
+      <!-- Aviso legal debajo y ligeramente corrido a la izquierda -->
+      <div class="footer-legal footer-legal--underbrand">
+        <span>© <span id="year"></span> Seppat SAS. Todos los derechos reservados.</span>
+      </div>
+    </div>
+
+    <!-- Derecha: Stack centrado (iconos sobre nav) -->
+    <div class="footer-actions">
+      <div class="actions-stack">
+        <!-- Redes sociales + botón ↑ -->
+        <ul class="social" aria-label="Redes sociales">
+          <li>
+            <a href="https://www.instagram.com/seppat_sas?igsh=MXMwcWZjaWFrdmJtaA==" target="_blank" rel="noopener" aria-label="Instagram">
+              <span class="dot" aria-hidden="true">
+                <img class="icon-img" src="https://seppatfiles.blob.core.windows.net/imagenes/Iconos/instagram-fill.svg" alt="" />
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.facebook.com/seppatsas/?locale=es_LA" target="_blank" rel="noopener" aria-label="Facebook">
+              <span class="dot" aria-hidden="true">
+                <img class="icon-img" src="https://seppatfiles.blob.core.windows.net/imagenes/Iconos/facebook-fill.svg" alt="" />
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://x.com/seppatsas" target="_blank" rel="noopener" aria-label="X (Twitter)">
+              <span class="dot" aria-hidden="true">
+                <img class="icon-img" src="https://seppatfiles.blob.core.windows.net/imagenes/Iconos/twitter-x-fill.svg" alt="" />
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.linkedin.com/company/seppat-sas/?originalSubdomain=co" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <span class="dot" aria-hidden="true">
+                <img class="icon-img" src="https://seppatfiles.blob.core.windows.net/imagenes/Iconos/linkedin-fill.svg" alt="" />
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.youtube.com/@seppatsas" target="_blank" rel="noopener" aria-label="YouTube">
+              <span class="dot" aria-hidden="true">
+                <img class="icon-img" src="https://seppatfiles.blob.core.windows.net/imagenes/Iconos/youtube-fill.svg" alt="" />
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="https://www.udemy.com/user/oscar-ricardo-5/?srsltid=AfmBOooW9oZ0iHq-JEIZW2z0Ql86YBY3LhWJvZjPVBSSjv31jYAn9hT8" target="_blank" rel="noopener" aria-label="Udemy">
+              <span class="dot" aria-hidden="true">
+                <img class="icon-img" src="https://seppatfiles.blob.core.windows.net/imagenes/Iconos/graduation-cap-fill.svg" alt="" />
+              </span>
+            </a>
+          </li>
+
+          <li>
+            <a href="#top" class="back-to-top" aria-label="Volver al inicio de la página">
+              <span class="dot" aria-hidden="true">
+                <img class="icon-img" src="https://seppatfiles.blob.core.windows.net/imagenes/Iconos/arrow-up-double-fill.svg" alt="" />
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Nav -->
+        <nav class="footer-nav" aria-label="Secciones del sitio">
+          <a href="nosotros.html">Sobre nosotros</a>
+          <a href="consultoria.html">Consultoría</a>
+          <a href="educacion.html">Educación</a>
+          <a href="arquitectura.html">Arquitectura</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- ===== Footer end ===== -->
+
+<style>
+:root{
+  --footer-font: "Helvetica Neue", Helvetica, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Paleta SEPPAT */
+  --c1: #0F3B5F;
+  --c2: #416F6B;
+  --c3: #72A276;
+
+  /* Fondo/Texto */
+  --footer-bg: #121417;
+  --footer-border: #24272b;
+  --footer-text: #d9dce1;
+  --footer-text-muted: #a8afb8;
+  --footer-link: #e9ecf1;
+
+  /* Tamaños */
+  --logo-h: clamp(56px, 9vw, 88px);
+  --icon-size: 48px;
+  --icon-svg: 22px;
+
+  /* Offset fino para centrar aviso bajo el logo */
+  --legal-offset-x: -10px;
+
+  /* Glow */
+  --glow: 0 10px 24px rgba(0,0,0,.45);
+
+  --right-nudge-y: 4px;
+  --social-count: 7;
+  --social-gap: 12px;
+}
+
+.site-footer{
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  border-top: 1px solid var(--footer-border);
+  font-family: var(--footer-font);
+  padding: 24px 16px 28px;
+}
+
+.site-footer *,
+.site-footer *::before,
+.site-footer *::after{
+  box-sizing: border-box;
+}
+
+.site-footer a{
+  color: var(--footer-link);
+  text-decoration: none;
+}
+
+.site-footer a:hover{
+  text-decoration: underline;
+}
+
+/* Layout */
+.footer-inner{
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Izquierda */
+.footer-brandnav{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.brand-logo{
+  height: var(--logo-h);
+  width: auto;
+  display: block;
+}
+
+.footer-legal{
+  color: var(--footer-text-muted);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-legal--underbrand{
+  align-self: center;
+  transform: translateX(var(--legal-offset-x));
+  text-align: center;
+}
+
+.footer-legal .sep{
+  opacity: .6;
+}
+
+/* Derecha */
+.footer-actions{
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-self: center;
+}
+
+.actions-stack{
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  width: max-content;
+  margin-left: auto;
+}
+
+/* Social */
+.social{
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+.social .dot{
+  position: relative;
+  overflow: visible;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  background: transparent;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+.icon-img{
+  width: var(--icon-svg);
+  height: var(--icon-svg);
+  display: block;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.social .dot::before,
+.social .dot::after{
+  z-index: 0;
+  pointer-events: none;
+}
+
+.social .dot::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity .25s ease;
+  background:
+    radial-gradient(120% 120% at 30% 30%, rgba(255,255,255,.25), transparent 45%),
+    conic-gradient(from 220deg, var(--c1), var(--c2), var(--c3), var(--c1));
+}
+
+.social .dot::after{
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: inherit;
+  background: rgba(0,0,0,.25);
+  filter: blur(0.3px);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.social a:hover .dot{
+  transform: translateY(-2px);
+  box-shadow: var(--glow);
+}
+
+.social a:hover .dot::before,
+.social a:hover .dot::after{
+  opacity: 1;
+}
+
+/* Nav */
+.footer-nav{
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-weight: 700;
+  justify-content: center;
+  width: max-content;
+}
+
+@supports (mask: radial-gradient(circle, #000 0 100%)) {
+  .social .dot::before{
+    mask: radial-gradient(circle at 50% 50%, transparent 0 58%, #000 60%);
+    -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 58%, #000 60%);
+  }
+  .social .dot::after{
+    mask: radial-gradient(circle at 50% 50%, transparent 0 62%, #000 64%);
+    -webkit-mask: radial-gradient(circle at 50% 50%, transparent 0 62%, #000 64%);
+  }
+}
+
+@supports not (mask: radial-gradient(circle, #000 0 100%)) {
+  .social .dot::after{
+    opacity: 0.15;
+  }
+}
+
+@media (min-width: 841px){
+  .actions-stack{
+    transform: translateY(var(--right-nudge-y));
+  }
+
+  .footer-nav{
+    width: calc(var(--social-count) * var(--icon-size) + (var(--social-count) - 1) * var(--social-gap));
+    justify-content: space-between;
+    gap: 0;
+  }
+}
+
+@media (max-width: 840px){
+  .footer-inner{
+    grid-template-columns: 1fr;
+  }
+
+  .actions-stack{
+    margin-left: 0;
+    justify-items: start;
+    transform: none;
+  }
+
+  .footer-nav{
+    width: auto;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+
+  .footer-legal--underbrand{
+    align-self: flex-start;
+    transform: none;
+    text-align: left;
+  }
+}
+</style>
+
+<script>
+  // Año automático
+  (function(){
+    var yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+  })();
+
+  // Scroll suave para volver al inicio
+  (function(){
+    var links = document.querySelectorAll('a.back-to-top');
+    links.forEach(function(a){
+      a.addEventListener('click', function(e){
+        var href = a.getAttribute('href') || '';
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+  })();
+</script>

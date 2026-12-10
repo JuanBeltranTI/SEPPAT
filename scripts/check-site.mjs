@@ -7,7 +7,7 @@ const origin = 'https://seppat.invalid';
 const allowedExtensions = new Set(['.html', '.css', '.js', '.json', '.svg', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.ico', '.woff', '.woff2', '.mp4', '.webm', '.pdf', '.txt']);
 const legacyLinks = new Map([
   ['index.html', new Set(['/_webfiles/carousel.js'])],
-  ['templates/footer.html', new Set(['/Sobre-nosotros'])],
+  ['templates/footer.html', new Set(['/Sobre-nosotros', '/Consultoria', '/Educacion', '/Arquitectura'])],
 ]);
 const errors = [];
 

@@ -1,0 +1,43 @@
+{% comment %}
+Page Header con color por sección. Para /consultoria-it usamos #0F3B5F.
+Puedes ampliar el case para otras secciones (learning, arquitectura, etc.).
+{% endcomment %}
+
+{% assign section_color = "#F8FAFC" %}
+{% assign is_colored = false %}
+
+{% case page.adx_partialurl %}
+  {% when "consultoria-it" %}
+    {% assign section_color = "#0F3B5F" %}
+    {% assign is_colored = true %}
+  {% when "learning" %}
+    {% assign section_color = "#416F6B" %}
+    {% assign is_colored = true %}
+  {% when "arquitectura" %}
+    {% assign section_color = "#72A276" %}
+    {% assign is_colored = true %}
+{% endcase %}
+
+<div class="page-header seppat-page-header {% if is_colored %}is-colored{% endif %}" style="--section-color: {{ section_color }}">
+  <h1>{% editable page 'adx_title' type: 'html', liquid: true %}</h1>
+</div>
+
+<style>
+  .seppat-page-header{
+    background: var(--section-color, #F8FAFC);
+    padding: 56px 0;           /* ajusta a tu diseño */
+    margin: 0;
+  }
+  /* Tipografía SEPPAT */
+  .seppat-page-header h1{
+    font-family: "Helvetica Neue", sans-serif;
+    font-weight: 700;
+    margin: 0;
+    color: #111827;            /* por defecto (fondo claro) */
+  }
+  /* Cuando la franja es de color, texto en blanco */
+  .seppat-page-header.is-colored,
+  .seppat-page-header.is-colored h1{
+    color: #FFFFFF;
+  }
+</style>

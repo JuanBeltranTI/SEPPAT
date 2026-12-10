@@ -1,0 +1,409 @@
+<!-- ===== HEADER SEPPAT ===== -->
+<div id="mainHeader" role="banner"
+     class="navbar navbar-inverse navbar-static-top header-degrade">
+
+  <div class="skip-to-content">
+    <a href="#mainContent">Skip to main content</a>
+  </div>
+
+  <div class="container">
+    <div class="navbar-header">
+      <!-- LOGO -->
+      <a href="index.html" class="navbar-brand logo-container" aria-label="Inicio">
+        <img src="https://seppatfiles.blob.core.windows.net/imagenes/Logotipos%20e%20Isotipos/SEPPAT_NEGATIVO_LETRAS%20SEPARADAS.png"
+             alt="Isotipo" class="isotipo">
+        <!--<img src=""
+             alt="Logotipo" class="logotipo">-->
+      </a>
+
+      <!-- Botón hamburguesa -->
+      <button type="button"
+              class="navbar-toggle collapsed"
+              data-toggle="collapse"
+              data-target="#navbar"
+              aria-expanded="false"
+              onclick="setHeight(); toggleMenu();">
+        <span class="sr-only">Toggle Navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+
+    <div id="navbar" class="navbar-collapse collapse">
+      <nav aria-label="Main Navigation" class="navbar-right menu-bar">
+        <ul class="nav navbar-nav weblinks">
+          <li><a href="nosotros.html" class="nav-link" data-color="#0F3B5F">Sobre Nosotros</a></li>
+          <li><a href="consultoria.html" class="nav-link" data-color="#0F3B5F">Consultoría</a></li>
+          <li><a href="educacion.html" class="nav-link" data-color="#416F6B">Educación</a></li>
+          <li><a href="arquitectura.html" class="nav-link" data-color="#72A276">Arquitectura</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== Limitar altura del menú colapsado =====
+  function setHeight() {
+    var windowHeight = window.innerHeight - 140;
+    var navbar = document.getElementById("navbar");
+    if (navbar) navbar.style.maxHeight = windowHeight + "px";
+  }
+  window.addEventListener("resize", setHeight);
+
+  // ===== Toggle menú móvil =====
+  function toggleMenu() {
+    var navbar = document.getElementById("navbar");
+    var button = document.querySelector('#mainHeader .navbar-toggle');
+    if (!navbar) return;
+
+    navbar.classList.toggle("open");
+    navbar.classList.toggle("is-open");
+
+    if (button) {
+      var expanded = navbar.classList.contains("open") || navbar.classList.contains("is-open");
+      button.setAttribute("aria-expanded", expanded ? "true" : "false");
+    }
+  }
+
+  // ===== Normalizar path =====
+  function normalizePath(p) {
+    if (!p) return "/";
+    p = p.split("?")[0].split("#")[0];
+    if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
+    return p || "/";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var header = document.getElementById("mainHeader");
+    var path = normalizePath(window.location.pathname.toLowerCase());
+
+    // Compatibilidad cuando estés probando localmente con Live Server
+    // Ej: /pages/nosotros.html  -> /nosotros.html
+    path = path.replace(/^.*\/pages\//, "/");
+
+    // 1) Reset clases
+    header.classList.remove(
+      "header-degrade",
+      "header-consultoria",
+      "header-learning",
+      "header-arquitectura"
+    );
+
+    // 2) Elegir variante según URL
+    if (
+      path === "/" ||
+      path === "" ||
+      path === "/index.html" ||
+      path === "/home" ||
+      path === "/home.aspx" ||
+      path === "/inicio" ||
+      path === "/nosotros.html" ||
+      path === "/sobre-nosotros"
+    ) {
+      header.classList.add("header-degrade");
+    } else if (path.indexOf("/consultoria") === 0 || path === "/consultoria.html") {
+      header.classList.add("header-consultoria");
+    } else if (
+      path.indexOf("/educacion") === 0 ||
+      path === "/educacion.html" ||
+      path.indexOf("/learning") === 0
+    ) {
+      header.classList.add("header-learning");
+    } else if (path.indexOf("/arquitectura") === 0 || path === "/arquitectura.html") {
+      header.classList.add("header-arquitectura");
+    } else {
+      header.classList.add("header-degrade");
+    }
+
+    // ===== Estado activo del menú =====
+    const links = document.querySelectorAll(".nav-link");
+    const baseColor = "#0F3B5F";
+
+    links.forEach(link => {
+      const color = link.getAttribute("data-color") || baseColor;
+      link.style.setProperty("--section-color", color);
+    });
+
+    const currentPath = path;
+    links.forEach(link => {
+      const href = normalizePath(link.getAttribute("href") || "").toLowerCase();
+
+      if (href !== "/" && currentPath.startsWith(href)) {
+        link.classList.add("is-active");
+      }
+
+      if (
+        (currentPath === "/" ||
+         currentPath === "/index.html" ||
+         currentPath === "/home" ||
+         currentPath === "/home.aspx") &&
+        (href === "/" || href === "/index.html")
+      ) {
+        link.classList.add("is-active");
+      }
+    });
+  });
+</script>
+
+<style>
+:root{
+  --hdr-c1: #0F3B5F;
+  --hdr-c2: #416F6B;
+  --hdr-c3: #72A276;
+  --header-font: "Helvetica Neue", sans-serif;
+}
+
+#mainHeader *,
+#mainHeader *::before,
+#mainHeader *::after{
+  box-sizing: border-box;
+}
+
+#mainHeader .container{
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 92px;
+}
+
+#mainHeader .navbar-header{
+  display: flex;
+  align-items: center;
+  margin: 0;
+  min-height: auto;
+}
+
+#mainHeader .navbar-brand{
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 0;
+  margin: 0;
+}
+
+#mainHeader .navbar-collapse{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0;
+}
+
+#mainHeader .navbar-right{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+#mainHeader .menu-bar{
+  display: flex;
+  align-items: center;
+}
+
+#mainHeader .nav{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#mainHeader .navbar-nav{
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+}
+
+#mainHeader .navbar-nav > li{
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+#mainHeader .collapsed{}
+#mainHeader .collapse{}
+
+#mainHeader.navbar,
+#mainHeader.navbar-inverse,
+#mainHeader.navbar-static-top.navbar-inverse{
+  border: none !important;
+  box-shadow: none !important;
+  font-family: var(--header-font);
+  transition: background 0.4s ease;
+  margin: 0;
+}
+
+#mainHeader.header-degrade{
+  background: linear-gradient(90deg, var(--hdr-c1) 0%, var(--hdr-c2) 50%, var(--hdr-c3) 100%) !important;
+}
+#mainHeader.header-consultoria{
+  background: #0F3B5F !important;
+}
+#mainHeader.header-learning{
+  background: #416F6B !important;
+}
+#mainHeader.header-arquitectura{
+  background: #72A276 !important;
+}
+
+#mainHeader .navbar-nav > li > a{
+  color: #ffffff !important;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  padding: 10px 14px;
+  transition: color .25s ease, transform .25s ease, background-color .25s ease, box-shadow .25s ease;
+  background: transparent !important;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+#mainHeader .nav.navbar-nav.weblinks > li > a.nav-link:hover,
+#mainHeader .nav.navbar-nav.weblinks > li > a.nav-link:focus{
+  background-color: #ffffff !important;
+  color: var(--section-color, #0F3B5F) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0,0,0,.12);
+  text-decoration: none;
+}
+
+#mainHeader .navbar-nav > li > a.is-active{
+  background-color: rgba(255,255,255,0.12) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 -2px 0 0 currentColor !important;
+}
+
+.logo-container{
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all .3s ease;
+}
+
+.logo-container .isotipo{
+  width: 180px;
+  height: auto;
+  margin: 0;
+  display: block;
+  transition: transform .6s ease;
+}
+
+#mainHeader .navbar-toggle{
+  border: 1px solid rgba(255,255,255,.55) !important;
+  background: transparent;
+  display: none;
+  padding: 9px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#mainHeader .navbar-toggle:hover,
+#mainHeader .navbar-toggle:focus{
+  background-color: rgba(255,255,255,.12) !important;
+  border-color: #fff !important;
+}
+
+#mainHeader .icon-bar{
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: #fff;
+  margin: 4px 0;
+  border-radius: 999px;
+}
+
+.skip-to-content a{
+  position:absolute;
+  left:0;
+  top:-43px;
+  z-index:100;
+  padding:10px 20px;
+  border-radius:2px;
+  background:#742774;
+  color:#fff;
+  transition: top .2s ease;
+  text-decoration: none;
+}
+
+.skip-to-content a:focus{
+  top:0;
+}
+
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+@media (min-width: 768px){
+  #mainHeader .navbar-collapse{
+    display: flex !important;
+  }
+}
+
+@media (max-width: 767px){
+  #mainHeader .container{
+    padding: 0 16px;
+    min-height: 78px;
+    display: block;
+  }
+
+  #mainHeader .navbar-header{
+    min-height: 78px;
+    justify-content: space-between;
+  }
+
+  #mainHeader .navbar-toggle{
+    display: inline-block;
+  }
+
+  #mainHeader .navbar-collapse{
+    display: none;
+    width: 100%;
+    padding-bottom: 12px;
+  }
+
+  #mainHeader .navbar-collapse.open,
+  #mainHeader .navbar-collapse.is-open{
+    display: block;
+  }
+
+  #mainHeader .navbar-right{
+    display: block;
+  }
+
+  #mainHeader .navbar-nav{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 8px;
+  }
+
+  #mainHeader .navbar-nav > li > a{
+    margin: 4px 0;
+    border-radius: 4px;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .logo-container .isotipo{
+    width: 150px;
+  }
+}
+</style>

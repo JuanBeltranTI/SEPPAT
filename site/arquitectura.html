@@ -676,6 +676,29 @@
     border-color: rgba(114,162,118,0.18) !important;
   }
 
+  /* Alinea los botones de contacto al pie de cada fila de tarjetas. */
+  @media (min-width: 901px) {
+    #servicios-it .servicios-grid {
+      align-items: stretch;
+    }
+    #servicios-it .servicio-card,
+    #servicios-it .servicio-body {
+      display: flex;
+      flex-direction: column;
+    }
+    #servicios-it .servicio-body {
+      flex: 1;
+    }
+    #servicios-it .servicio-body::after {
+      content: "";
+      flex: 1 0 auto;
+      order: 1;
+    }
+    #servicios-it .servicio-cta {
+      order: 2;
+    }
+  }
+
   /* Botón "Ver más" -> verde ARQ (sin tocar tu markup) */
   .seppat-servicios .btn-primary{
     background-color: var(--seppat-arq) !important;

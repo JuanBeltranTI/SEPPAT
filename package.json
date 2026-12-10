@@ -1,0 +1,12 @@
+{
+  "name": "seppat-web",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler pages dev site --port 8788",
+    "check": "node scripts/check-site.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "4.172.1"
+  }
+}

@@ -426,6 +426,105 @@
   </svg>
 </div>
 
+<!-- ===== CURSOS Y PLATAFORMA SEPPAT EDUCACIÓN ===== -->
+<style>
+  .edu-paths,.edu-access{box-sizing:border-box;color:#111827;font-family:"Helvetica Neue",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+  .edu-paths *,.edu-access *{box-sizing:border-box}
+  .edu-wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto;min-width:0}
+  .edu-paths{padding:clamp(22px,4vw,58px) 0 clamp(32px,5vw,64px);background:#fff}
+  .edu-tag{display:block;margin:0 0 11px;color:#365e5a;font-size:.78rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+  .edu-paths h2,.edu-access h2{margin:0 0 12px;line-height:1.1;font-size:clamp(1.9rem,4vw,3.45rem);font-weight:750;letter-spacing:-.045em}
+  .edu-intro{max-width:58ch;margin:0;color:#3c4f50;font-size:1.05rem;line-height:1.6}
+  .edu-heading{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:18px;margin-bottom:30px}
+  .edu-heading a,.edu-note a{color:#2d5a56;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+  .edu-heading a{display:inline-flex;min-height:44px;align-items:center}
+  .edu-course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .edu-course{display:flex;flex-direction:column;min-width:0;min-height:252px;padding:clamp(19px,3vw,29px);border:1px solid #d8e6e3;border-radius:21px;background:#f5faf8}
+  .edu-course--featured{background:#e8f3ef;border-color:#a7c5bc}
+  .edu-course-kicker{align-self:flex-start;border-radius:999px;padding:5px 10px;margin:0 0 18px;background:#dbece6;color:#274d47;font-size:.76rem;font-weight:750}
+  .edu-course h3{margin:0 0 9px;color:#143736;font-size:clamp(1.18rem,2vw,1.42rem);font-weight:750;line-height:1.24;letter-spacing:-.025em}
+  .edu-course p{margin:0 0 22px;color:#3c4f50;line-height:1.55}
+  .edu-course a,.edu-access-btn{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:.6em;border-radius:11px;padding:10px 14px;text-decoration:none;font-size:.94rem;font-weight:740;transition:background-color .18s ease,color .18s ease}
+  .edu-course a{align-self:flex-start;margin-top:auto;background:#fff;color:#234e49;border:1px solid #a4bfb9}
+  .edu-course a:hover{background:#e0efea;color:#133a36}
+  .edu-course--featured a{color:#fff;background:#2b615a;border-color:#2b615a}
+  .edu-course--featured a:hover{background:#204d47;color:#fff}
+  .edu-note{margin:16px 0 0;color:#405454;font-size:.93rem;line-height:1.5}
+  .edu-access{background:#fff;padding:0 0 clamp(28px,5vw,64px)}
+  .edu-access-panel{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center;overflow:hidden;padding:clamp(24px,5vw,56px);border-radius:25px;background:linear-gradient(120deg,#214b48,#143a38);color:#fff}
+  .edu-access .edu-tag{color:#b8e0d1}
+  .edu-access h2{color:#fff}
+  .edu-access p{margin:0 0 17px;max-width:52ch;color:#e0f0eb;line-height:1.55}
+  .edu-access-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 17px}
+  .edu-access-btn{background:#fff;color:#204b46}
+  .edu-access-btn:hover{background:#e1f2eb;color:#163e3b}
+  .edu-support{display:inline-flex;align-items:center;min-height:44px;color:#fff;text-decoration:underline;text-underline-offset:4px}
+  .edu-support:hover{color:#d1f3e6}
+  .edu-access-illustration{width:min(240px,100%);height:auto;justify-self:center;color:#9ed5c3}
+  .edu-paths a:focus-visible,.edu-access a:focus-visible{outline:3px solid #187a6c;outline-offset:4px}
+  .edu-access a:focus-visible{outline-color:#e1fff0}
+  #cursos-seppat,#plataforma-educativa{scroll-margin-top:125px}
+  @media(max-width:800px){.edu-course-grid{grid-template-columns:1fr}.edu-course{min-height:0}.edu-access-panel{grid-template-columns:1fr}.edu-access-illustration{display:none}}
+  @media(max-width:380px){.edu-wrap{width:calc(100% - 30px)}.edu-course a,.edu-access-btn{width:100%}}
+  @media(prefers-reduced-motion:reduce){.edu-course a,.edu-access-btn{transition:none}}
+</style>
+
+<section id="cursos-seppat" class="edu-paths" aria-labelledby="edu-cursos-title">
+  <div class="edu-wrap">
+    <div class="edu-heading">
+      <div>
+        <span class="edu-tag">SEPPAT Educación · Cursos en línea</span>
+        <h2 id="edu-cursos-title">Aprende mantenimiento en SAP PM</h2>
+        <p class="edu-intro">Elige por dónde empezar: conoce los fundamentos, recorre el ciclo de mantenimiento completo o profundiza en funciones avanzadas.</p>
+      </div>
+      <a href="#plataforma-educativa">¿Ya tienes acceso? Ve a la plataforma</a>
+    </div>
+    <div class="edu-course-grid">
+      <article class="edu-course">
+        <span class="edu-course-kicker">Introducción</span>
+        <h3>Introducción a SAP PM</h3>
+        <p>Conoce los conceptos básicos de la gestión del mantenimiento y cómo se aplican en SAP.</p>
+        <a href="https://www.udemy.com/course/gestion-mantenimiento-sap-pm-introduccion/" aria-label="Ver Introducción a SAP PM en Udemy">Ver en Udemy <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="edu-course edu-course--featured">
+        <span class="edu-course-kicker">Curso completo</span>
+        <h3>Gestión del mantenimiento en SAP PM</h3>
+        <p>Aprende a trabajar con datos maestros y a gestionar el mantenimiento rutinario y preventivo.</p>
+        <a href="https://www.udemy.com/course/gestion-mantenimiento-sap-pm-basico-completo/" aria-label="Ver precio del curso completo de SAP PM en Udemy">Ver precio en Udemy <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="edu-course">
+        <span class="edu-course-kicker">Nivel avanzado</span>
+        <h3>Gestión avanzada del mantenimiento en SAP PM</h3>
+        <p>Profundiza en activos lineales, gestión de flotas y programación de los puestos de trabajo.</p>
+        <a href="https://www.udemy.com/course/gestion-mantenimiento-avanzado-sap-pm-completo/" aria-label="Ver precio del curso avanzado de SAP PM en Udemy">Ver precio en Udemy <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+    <p class="edu-note">Consulta el precio vigente y completa tu compra en Udemy. Los cursos adquiridos allí se estudian desde tu cuenta de Udemy.</p>
+  </div>
+</section>
+
+<section id="plataforma-educativa" class="edu-access" aria-labelledby="edu-portal-title">
+  <div class="edu-wrap edu-access-panel">
+    <div>
+      <span class="edu-tag">Para estudiantes de SEPPAT</span>
+      <h2 id="edu-portal-title">Ingresa a SEPPAT Learning</h2>
+      <p>Si SEPPAT ya te asignó credenciales, inicia sesión para continuar tus cursos y consultar tu progreso.</p>
+      <div class="edu-access-actions">
+        <a class="edu-access-btn" href="https://seppatlearning.com/login">Ingresar a la plataforma <span aria-hidden="true">↗</span></a>
+        <a class="edu-support" href="mailto:soporte@seppat.com.co">Ayuda con mi acceso</a>
+      </div>
+    </div>
+    <svg class="edu-access-illustration" aria-hidden="true" viewBox="0 0 240 158" fill="none">
+      <rect x="14" y="12" width="212" height="134" rx="20" fill="#87bfaf" fill-opacity=".1" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/>
+      <path d="M14 44h212" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/>
+      <circle cx="33" cy="29" r="3" fill="currentColor"/><circle cx="46" cy="29" r="3" fill="currentColor" opacity=".7"/><circle cx="59" cy="29" r="3" fill="currentColor" opacity=".45"/>
+      <rect x="34" y="64" width="57" height="60" rx="12" fill="currentColor" fill-opacity=".22"/>
+      <path d="m55 95 6 6 13-15" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M111 78h81M111 96h64M111 113h38" stroke="currentColor" stroke-width="5" stroke-opacity=".8" stroke-linecap="round"/>
+    </svg>
+  </div>
+</section>
+
 <!-- ===== SECCIÓN: Servicios de Educación ===== -->
 <section id="servicios-edu" aria-labelledby="servicios-edu-title" class="seppat-servicios">
   <h2 id="servicios-edu-title" class="servicios-title">Servicios de Educación</h2>
